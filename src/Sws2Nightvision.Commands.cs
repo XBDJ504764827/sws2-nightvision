@@ -95,7 +95,7 @@ public partial class Sws2Nightvision
         }
     }
 
-    [Command("nvi", true, "", "Set night vision intensity")]
+    [Command("nvs", true, "", "Set night vision intensity (!nvs <value>)")]
     [CommandAlias("nvintensity", registerRaw: true)]
     public void NightvisionIntensityCommand(ICommandContext context)
     {
