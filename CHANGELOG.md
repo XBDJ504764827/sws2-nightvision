@@ -6,6 +6,7 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- The night vision intensity command is now `!nvs` (alias `!nvintensity`). `!nvi` is no longer registered and will not respond.
 - Night vision turns off when a player leaves the server and on a cold server start. Map changes keep the setting. The saved intensity is kept.
 - Players with night vision off are held at exposure `0.5` once they spawn, instead of using the map's native exposure.
 

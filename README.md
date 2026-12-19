@@ -1,6 +1,6 @@
 # SWS2 Nightvision
 
-玩家独立夜视插件，通过个人后处理曝光提高暗图可见度。支持 `!nv` 开关、`!nvi` 调整强度和个人偏好保存，效果只向拥有者传输，不修改整张地图的光照。
+玩家独立夜视插件，通过个人后处理曝光提高暗图可见度。支持 `!nv` 开关、`!nvs` 调整强度和个人偏好保存，效果只向拥有者传输，不修改整张地图的光照。
 
 ## 与其他 SWS2 插件搭配
 
@@ -21,19 +21,19 @@
 
 1. 下载本仓库发布包，完整解压 `sws2-nightvision/` 到 `csgo/addons/swiftlys2/plugins/`。
 2. 重启服务器，或在服务器控制台执行 `sw plugins load sws2-nightvision`。
-3. 玩家进入队伍并出生后输入 `!nv`；默认强度 `1.0`，暗图可尝试 `!nvi 2` 或 `!nvi 3`。
+3. 玩家进入队伍并出生后输入 `!nv`；默认强度 `1.0`，暗图可尝试 `!nvs 2` 或 `!nvs 3`。
 4. 用 `!nvstatus` 查看状态，`!nv off` 关闭。默认禁止观察者使用。
 
 ## 命令与按键绑定
 
-聊天前缀取决于服务器设置，本文使用 `!`。命令也注册了无前缀玩家控制台形式。
+聊天前缀取决于服务器设置，本文使用 `!`。命令也注册了无前缀玩家控制台形式。`!nvi` 已不再注册，请使用 `!nvs`。
 
 | 命令 | 作用 |
 | --- | --- |
 | `!nv` / `!nightvision` | 切换开关 |
 | `!nv on` / `!nv off` / `!nv toggle` | 明确启用、关闭或切换 |
-| `!nvi` / `!nvintensity` | 查看当前强度和允许范围 |
-| `!nvi <数值>` / `!nvintensity <数值>` | 设置个人强度，例如 `!nvi 2.5` |
+| `!nvs` / `!nvintensity` | 查看当前强度和允许范围 |
+| `!nvs <数值>` / `!nvintensity <数值>` | 设置个人强度，例如 `!nvs 2.5` |
 | `!nvstatus` | 查看启用状态、效果是否活跃和强度 |
 | `!nvdebug` | 把诊断写到玩家控制台；开启 `Debug` 时也写服务器日志 |
 
@@ -81,7 +81,7 @@ bind "n" "nv"
 | `Behavior.Enabled` | `true` | 夜视功能总开关 |
 | `Behavior.DefaultIntensity` | `1.0` | 无已保存个人偏好时的默认强度 |
 | `Behavior.MinIntensity` / `MaxIntensity` | `0.5` / `10.0` | 玩家可设置的强度范围 |
-| `Behavior.AllowIntensityCommand` | `true` | 是否允许用 `!nvi` 修改强度 |
+| `Behavior.AllowIntensityCommand` | `true` | 是否允许用 `!nvs` 修改强度 |
 | `Behavior.IntensityPermission` | 空字符串 | 修改强度所需的 SwiftlyS2 权限；为空则所有玩家可用 |
 | `Behavior.NotifyOnToggle` | `true` | 开关聊天提示 |
 | `Behavior.TurnOffOnDeath` | `false` | 死亡时关闭并清除启用偏好 |
@@ -94,7 +94,7 @@ bind "n" "nv"
 
 `IntensityPermission` 检查 `Core.Permission`；仅向 admin 的自有 `admins.jsonc` 写入自定义节点，不等于自动授予此 SwiftlyS2 权限。若要限制亮度调整，应在 SwiftlyS2 权限配置授予相应节点；开关功能本身没有管理员权限要求。
 
-升级不会覆盖现有配置，也不会把已有玩家强度自动改成新的 `DefaultIntensity`。修改默认值主要作用于没有个人偏好的玩家；已有玩家用 `!nvi` 自行调整。
+升级不会覆盖现有配置，也不会把已有玩家强度自动改成新的 `DefaultIntensity`。修改默认值主要作用于没有个人偏好的玩家；已有玩家用 `!nvs` 自行调整。
 
 ## 偏好、死亡、换队和换图
 
@@ -114,7 +114,7 @@ bind "n" "nv"
 
 ## 与手电筒和管理员功能搭配
 
-flashlight 的光束提供视线方向的局部照明，nightvision 调整整体画面曝光；二者可以同时用，默认仅影响拥有者。可以先设置 `!nvi 2`，再按 `F` 观察近处；泛白时降低强度或关闭其中一个。
+flashlight 的光束提供视线方向的局部照明，nightvision 调整整体画面曝光；二者可以同时用，默认仅影响拥有者。可以先设置 `!nvs 2`，再按 `F` 观察近处；泛白时降低强度或关闭其中一个。
 
 admin 的第一人称观战会将管理员切换到观察者队伍，夜视将遵守上表的团队和观察者规则。menus 的 HUD、RTV 选图和地图评分不依赖夜视，安装夜视也不会自动给这些菜单添加按钮。
 

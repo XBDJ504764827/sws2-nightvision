@@ -32,10 +32,10 @@ public sealed class NightvisionBehavior
     /// <summary>Highest intensity a player may select.</summary>
     public float MaxIntensity { get; set; } = 10.0f;
 
-    /// <summary>Whether players may change their intensity with !nvi.</summary>
+    /// <summary>Whether players may change their intensity with !nvs.</summary>
     public bool AllowIntensityCommand { get; set; } = true;
 
-    /// <summary>Optional permission required for !nvi. Empty means everyone.</summary>
+    /// <summary>Optional permission required for !nvs. Empty means everyone.</summary>
     public string IntensityPermission { get; set; } = string.Empty;
 
     /// <summary>Whether to send a chat message when toggling night vision.</summary>
